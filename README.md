@@ -1,83 +1,83 @@
 # ScratchBrowser
 
-Een webbrowser, helemaal from scratch geschreven in Python. Geen WebKit, Gecko of Blink: de netwerklaag, HTML-parser, CSS-engine, layout-engine en renderer zijn allemaal zelf gemaakt.
+A web browser written completely from scratch in Python. No WebKit, Gecko or Blink: the networking layer, HTML parser, CSS engine, layout engine and renderer are all hand-written.
 
-> **Status:** experimenteel leerproject. Het is geen vervanger voor een echte browser.
+> **Status:** experimental learning project. It is not a replacement for a real browser.
 
-## Wat zit erin
+## What's inside
 
-| Onderdeel | Wat het doet |
+| Component | What it does |
 |---|---|
-| **Netwerk** | HTTP/1.1 en HTTPS op ruwe sockets, redirects, chunked transfer, gzip/deflate |
-| **HTML** | Eigen tokenizer en DOM-bouwer, tolerant voor kapotte HTML, entities |
-| **CSS** | Eigen parser, selectors, specificiteit, cascade, overerving, `@media`, shorthands |
-| **Layout** | Blokken, inline-tekst met regelafbreking, marges, padding, randen, lijsten, tabellen |
-| **Rendering** | Een display list die op een Tk-canvas wordt getekend |
-| **UI** | Adresbalk, terug/vooruit/herladen, klikbare links, ankers, scrollen |
+| **Networking** | HTTP/1.1 and HTTPS over raw sockets, redirects, chunked transfer, gzip/deflate |
+| **HTML** | Own tokenizer and DOM builder, tolerant of broken markup, entities |
+| **CSS** | Own parser, selectors, specificity, cascade, inheritance, `@media`, shorthands |
+| **Layout** | Blocks, inline text with line breaking, margins, padding, borders, lists, tables |
+| **Rendering** | A display list drawn on a Tk canvas |
+| **UI** | Address bar, back/forward/reload, clickable links, anchors, scrolling |
 
-## Installeren en starten
+## Install and run
 
-Je hebt alleen Python 3.8+ nodig, met Tkinter (zit bij de meeste Python-installaties; op Debian/Ubuntu: `sudo apt install python3-tk`). Er zijn geen externe packages nodig.
+You only need Python 3.8+ with Tkinter (included with most Python installs; on Debian/Ubuntu: `sudo apt install python3-tk`). No external packages are required.
 
 ```bash
-python3 scratchbrowser.py                      # startpagina
-python3 scratchbrowser.py https://example.com  # open een URL
-python3 scratchbrowser.py pagina.html          # open een lokaal bestand
+python3 scratchbrowser.py                      # start page
+python3 scratchbrowser.py https://example.com  # open a URL
+python3 scratchbrowser.py page.html            # open a local file
 ```
 
-## Sneltoetsen
+## Shortcuts
 
-| Toets | Actie |
+| Key | Action |
 |---|---|
-| `Ctrl+L` | Adresbalk selecteren |
-| `Ctrl+R` | Herladen |
-| `Alt+←` / `Alt+→` | Terug / vooruit |
-| `↑ ↓ PgUp PgDn Home End` | Scrollen |
+| `Ctrl+L` | Focus the address bar |
+| `Ctrl+R` | Reload |
+| `Alt+←` / `Alt+→` | Back / forward |
+| `↑ ↓ PgUp PgDn Home End` | Scroll |
 
-Tekst die geen URL is, wordt als zoekopdracht naar DuckDuckGo gestuurd.
+Text that is not a URL is sent to DuckDuckGo as a search query.
 
-## Wat werkt
+## What works
 
-- Statische sites zoals `info.cern.ch`, `example.com`, documentatie en tekstpagina's
-- Koppen, alinea's, lijsten (genest en genummerd), tabellen, `<pre>`, links
-- Vet, cursief, onderstreept en doorgestreept
-- Kleuren, achtergronden, marges, padding, randen, `max-width`, `margin: auto`
-- PNG- en GIF-afbeeldingen (ook `data:`-URL's)
-- Externe stylesheets en `<style>`-blokken
+- Static sites such as `info.cern.ch`, `example.com`, documentation and text pages
+- Headings, paragraphs, lists (nested and numbered), tables, `<pre>`, links
+- Bold, italic, underline and strikethrough
+- Colors, backgrounds, margins, padding, borders, `max-width`, `margin: auto`
+- PNG and GIF images (including `data:` URLs)
+- External stylesheets and `<style>` blocks
 
-## Beperkingen
+## Limitations
 
-- **Geen JavaScript.** Sites die daarvan afhangen (Google, YouTube, Instagram, enzovoort) tonen weinig of niets.
-- **Geen floats, flexbox, grid of `position`.** Flex en grid worden als gewone blokken getoond, dus moderne layouts staan onder elkaar.
-- **Geen JPEG, WebP of SVG.** Die tonen een vakje met de alt-tekst.
-- **Geen `var()` of `calc()`.** Die CSS-declaraties worden overgeslagen.
-- Formulieren worden alleen getekend en niet verstuurd.
-- Geen cookies, caching of tabbladen.
+- **No JavaScript.** Sites that depend on it (Google, YouTube, Instagram, etc.) show little or nothing.
+- **No floats, flexbox, grid or `position`.** Flex and grid are rendered as plain blocks, so modern layouts end up stacked vertically.
+- **No JPEG, WebP or SVG.** These show a box with the alt text.
+- **No `var()` or `calc()`.** Those CSS declarations are skipped.
+- Forms are drawn but cannot be submitted.
+- No cookies, caching or tabs.
 
-## Opbouw van de code
+## Code structure
 
-Alles staat in één bestand, `scratchbrowser.py`, in vijf delen:
+Everything lives in one file, `scratchbrowser.py`, in five parts:
 
-1. `fetch()`: netwerk
-2. `parse_html()`: HTML naar DOM
-3. `parse_css()`, `compute_style()`: CSS en cascade
-4. `Layout`: layout-engine, geeft een display list
-5. `Browser`: venster, navigatie en tekenen
+1. `fetch()`: networking
+2. `parse_html()`: HTML to DOM
+3. `parse_css()`, `compute_style()`: CSS and cascade
+4. `Layout`: layout engine, produces a display list
+5. `Browser`: window, navigation and painting
 
-Tkinter wordt alleen gebruikt als tekenvlak (venster, canvas, lettertypes). De rendering-logica zit er niet in. Uit de Python-standaardbibliotheek komen alleen `socket`, `ssl` en `zlib`.
+Tkinter is used only as a drawing surface (window, canvas, fonts); no rendering logic comes from it. From the Python standard library only `socket`, `ssl` and `zlib` are used for the networking.
 
 ## Roadmap
 
-- [ ] Floats en flexbox
-- [ ] Meer afbeeldingsformaten
-- [ ] Cookies en formulieren versturen
-- [ ] Tabbladen
-- [ ] Een JavaScript-interpreter (groot project)
+- [ ] Floats and flexbox
+- [ ] More image formats
+- [ ] Cookies and form submission
+- [ ] Tabs
+- [ ] A JavaScript interpreter (big project)
 
-## Bekende kanttekening
+## Known caveat
 
-De HTML-, CSS- en layoutlaag is getest met een nep-lettertype. De netwerklaag en het venster zijn nog beperkt getest. Vond je een bug? Open een issue en voeg de foutmelding en de URL toe.
+The HTML, CSS and layout layers were tested with a mock font. The networking layer and the window have had limited testing. If you find a bug, please open an issue and include the error message and the URL.
 
-## Licentie
+## License
 
-Kies zelf een licentie (bijvoorbeeld MIT) en voeg een `LICENSE`-bestand toe.
+Pick a license (for example MIT) and add a `LICENSE` file.
