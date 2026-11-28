@@ -1,8 +1,8 @@
-# ScratchBrowser
+# Claudy Web Engine
 
-A web browser written completely from scratch in Python. No WebKit, Gecko or Blink: the networking layer, HTML parser, CSS engine, layout engine and renderer are all hand-written.
+A web engine written completely from scratch in Python. No WebKit, Gecko or Blink: the networking layer, HTML parser, CSS engine, layout engine and renderer are all hand-written.
 
-> **Status:** experimental learning project. It is not a replacement for a real browser.
+> **Status:** experimental learning project. It is not a replacement for a real web engine.
 
 ## What's inside
 
@@ -20,9 +20,9 @@ A web browser written completely from scratch in Python. No WebKit, Gecko or Bli
 You only need Python 3.8+ with Tkinter (included with most Python installs; on Debian/Ubuntu: `sudo apt install python3-tk`). No external packages are required.
 
 ```bash
-python3 scratchbrowser.py                      # start page
-python3 scratchbrowser.py https://example.com  # open a URL
-python3 scratchbrowser.py page.html            # open a local file
+python3 Claudy-v*.*.py                      # start page
+python3 Claudy-v*.*.py https://example.com  # open a URL
+python3 Claudy-v*.*.py page.html            # open a local file
 ```
 
 ## Shortcuts
@@ -56,7 +56,7 @@ Text that is not a URL is sent to DuckDuckGo as a search query.
 
 ## Code structure
 
-Everything lives in one file, `scratchbrowser.py`, in five parts:
+Everything lives in one file, `Claudy-v*.*.py`, in five parts:
 
 1. `fetch()`: networking
 2. `parse_html()`: HTML to DOM
